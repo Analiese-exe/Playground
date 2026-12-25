@@ -1,70 +1,45 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-import { XIcon } from "@/components/icons";
-import { toAssetUrl } from "@/lib/assets";
-
-export interface LightboxImage {
-  src: string;
-  alt: string;
-}
+import { CloseIcon } from "@/components/icons";
+import { largestFile } from "@/components/Picture";
+import type { FigureItem } from "@/types/portfolio";
 
 interface LightboxProps {
-  image: LightboxImage | null;
+  figure: FigureItem | null;
   onClose: () => void;
 }
 
-export function Lightbox({ image, onClose }: LightboxProps) {
-  useEffect(() => {
-    document.body.style.overflow = image ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [image]);
+export function Lightbox({ figure, onClose }: LightboxProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!image) {
-      return undefined;
+    if (figure) {
+      dialogRef.current?.showModal();
     }
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-  }, [image, onClose]);
+  }, [figure]);
 
   return (
-    <div
-      className={`shot-lightbox${image ? " is-open" : ""}`}
-      aria-hidden={image ? "false" : "true"}
+    <dialog
+      ref={dialogRef}
+      className="lightbox"
+      aria-label={figure?.caption ?? figure?.alt}
+      onClose={onClose}
       onClick={(event) => {
+        // The image and button handle their own clicks, so this is the space around them.
         if (event.target === event.currentTarget) {
-          onClose();
+          event.currentTarget.close();
         }
       }}
     >
-      <button
-        type="button"
-        className="shot-lightbox-close"
-        aria-label="Close full image"
-        onClick={onClose}
-      >
-        <XIcon className="lightbox-close-icon" />
-      </button>
-      {image ? (
-        <img
-          key={image.src}
-          src={toAssetUrl(image.src)}
-          alt={image.alt}
-          loading="eager"
-          decoding="sync"
-          fetchPriority="high"
-        />
+      {figure ? (
+        <>
+          <button className="icon-button lightbox__close" type="button" onClick={() => dialogRef.current?.close()} aria-label="Close image">
+            <CloseIcon />
+          </button>
+          <img src={largestFile(figure.src)} alt={figure.alt} />
+          {figure.caption ? <p>{figure.caption}</p> : null}
+        </>
       ) : null}
-    </div>
+    </dialog>
   );
 }

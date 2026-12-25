@@ -1,86 +1,80 @@
-export type ThemeMode = "dark" | "light";
+export type ProjectSlug = "pineleap" | "verity" | "aegis" | "mirar";
 
-export type ProjectSlug =
-  | "rodneyai"
-  | "aegis"
-  | "mirar"
-  | "bridgent-consulting"
-  | "ayinke-consulting"
-  | "ara";
+export type ThemeMode = "light" | "dark";
 
-export interface Profile {
-  name: string;
-  role: string;
-  email: string;
-  avatarSrc: string;
+export interface FigureItem {
+  /** Path inside `public/`. Run `npm run images` after adding a new one. */
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
-export interface HeroContent {
+/**
+ * One block of a case study section. A plain string is a paragraph, which may
+ * contain links written as [text](https://...).
+ */
+export type Block =
+  | string
+  | { list: string[] }
+  | { table: { caption: string; head: string[]; rows: string[][] } }
+  | { cost: string }
+  | { figures: FigureItem[]; layout: "phones" | "wide" | "pair" };
+
+export interface CaseSection {
+  id: string;
+  /** Short label for the contents list. */
+  nav: string;
   title: string;
-  accent: string;
-  paragraphs: string[];
+  blocks: Block[];
+}
+
+export type Cover =
+  | { kind: "screens"; desktop: string; phone: string; alt: string }
+  | { kind: "photo"; src: string; alt: string };
+
+export interface Fact {
+  label: string;
+  value: string;
+}
+
+export interface Testimonial {
+  author: string;
+  role: string;
+  quote: string;
+}
+
+export interface CaseStudy {
+  slug: ProjectSlug;
+  name: string;
+  /** Finishes the sentence on the home page: "I design products that help people ..." */
+  helps: string;
+  headline: string;
+  intro: string;
+  card: Fact[];
+  facts: Fact[];
+  /** The whole story in three short answers, for someone with one minute. */
+  brief: Fact[];
+  cover: Cover;
+  sections: CaseSection[];
+  testimonial?: Testimonial;
+  external?: { href: string; label: string };
 }
 
 export interface ExperienceItem {
   company: string;
   title: string;
   date: string;
-  logoSrc: string;
-  contain?: boolean;
-}
-
-export interface ProjectSummary {
-  slug: ProjectSlug;
-  title: string;
-  category: string;
-  coverImage: string;
-  coverAlt: string;
-}
-
-export interface ShotItem {
-  src: string;
-  alt: string;
-}
-
-export interface StackItem {
-  name: string;
-  category: string;
-  iconSrc: string;
-}
-
-export interface Award {
-  title: string;
-  label: string;
-  description: string;
-  year: string;
 }
 
 export interface SocialLink {
-  label: string;
   text: string;
   href: string;
-  icon: "mail" | "linkedin" | "dribbble" | "behance";
 }
 
-export interface ProjectSection {
-  title: string;
-  body: string;
-  images: string[];
-  singleColumn?: boolean;
-  containImages?: boolean;
-  imageAspectRatio?: string;
-}
-
-export interface ProjectTestimonial {
-  author: string;
-  quote: string;
-}
-
-export interface ProjectDetail extends ProjectSummary {
-  meta: string;
-  intro: string;
-  coverCaption: string;
-  externalUrl?: string;
-  testimonial?: ProjectTestimonial;
-  sections: ProjectSection[];
+export interface Profile {
+  name: string;
+  firstName: string;
+  role: string;
+  email: string;
+  avatarSrc: string;
 }

@@ -1,0 +1,258 @@
+{
+  "/avatar-face.png": {
+    "name": "avatar-face",
+    "width": 512,
+    "height": 512,
+    "widths": [
+      512
+    ]
+  },
+  "/project cover images/kora.png": {
+    "name": "project-cover-images-kora",
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/kora project desc. images/Escrow, Payments & Trust System/Frame 2147223368.png": {
+    "name": "kora-project-desc-images-escrow-payments-trust-system-frame-2147223368",
+    "width": 1039,
+    "height": 995,
+    "widths": [
+      800,
+      1039
+    ]
+  },
+  "/kora project desc. images/Dispute Resolution & Safety Features/Frame 2147223370.png": {
+    "name": "kora-project-desc-images-dispute-resolution-safety-features-frame-2147223370",
+    "width": 1039,
+    "height": 995,
+    "widths": [
+      800,
+      1039
+    ]
+  },
+  "/kora project desc. images/Dispute Resolution & Safety Features/Frame 2147223369.png": {
+    "name": "kora-project-desc-images-dispute-resolution-safety-features-frame-2147223369",
+    "width": 1039,
+    "height": 995,
+    "widths": [
+      800,
+      1039
+    ]
+  },
+  "/kora project desc. images/End-to-End User Flow Design/Frame 2147223365.png": {
+    "name": "kora-project-desc-images-end-to-end-user-flow-design-frame-2147223365",
+    "width": 1039,
+    "height": 995,
+    "widths": [
+      800,
+      1039
+    ]
+  },
+  "/kora project desc. images/End-to-End User Flow Design/Frame 2147223366.png": {
+    "name": "kora-project-desc-images-end-to-end-user-flow-design-frame-2147223366",
+    "width": 1039,
+    "height": 995,
+    "widths": [
+      800,
+      1039
+    ]
+  },
+  "/project cover images/mirar.png": {
+    "name": "project-cover-images-mirar",
+    "width": 3000,
+    "height": 2250,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/Mirar descp images/Home/home page light mode.png": {
+    "name": "mirar-descp-images-home-home-page-light-mode",
+    "width": 2480,
+    "height": 1922,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/Mirar descp images/Home/home page dark mode.png": {
+    "name": "mirar-descp-images-home-home-page-dark-mode",
+    "width": 2480,
+    "height": 1922,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/Mirar descp images/Notifications/notifications page light mode.png": {
+    "name": "mirar-descp-images-notifications-notifications-page-light-mode",
+    "width": 2546,
+    "height": 1922,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/Mirar descp images/Bill and bill details/bills page light mode.png": {
+    "name": "mirar-descp-images-bill-and-bill-details-bills-page-light-mode",
+    "width": 3115,
+    "height": 1922,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/Mirar descp images/Accounts/account and account details  light mode.png": {
+    "name": "mirar-descp-images-accounts-account-and-account-details-light-mode",
+    "width": 2546,
+    "height": 1922,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/Mirar descp images/Brand & Presentation/Frame 2147223340.png": {
+    "name": "mirar-descp-images-brand-presentation-frame-2147223340",
+    "width": 3000,
+    "height": 3204,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/work/pineleap/booking-desktop.png": {
+    "name": "work-pineleap-booking-desktop",
+    "width": 2400,
+    "height": 1495,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/work/pineleap/phone-qr-scans.png": {
+    "name": "work-pineleap-phone-qr-scans",
+    "width": 380,
+    "height": 896,
+    "widths": [
+      380
+    ]
+  },
+  "/work/pineleap/add-action.png": {
+    "name": "work-pineleap-add-action",
+    "width": 2000,
+    "height": 1565,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/work/pineleap/record-before.png": {
+    "name": "work-pineleap-record-before",
+    "width": 1120,
+    "height": 941,
+    "widths": [
+      800,
+      1120
+    ]
+  },
+  "/work/pineleap/record-after.png": {
+    "name": "work-pineleap-record-after",
+    "width": 2000,
+    "height": 1705,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/work/pineleap/blocked-step.png": {
+    "name": "work-pineleap-blocked-step",
+    "width": 740,
+    "height": 565,
+    "widths": [
+      740
+    ]
+  },
+  "/work/pineleap/phone-share.png": {
+    "name": "work-pineleap-phone-share",
+    "width": 412,
+    "height": 971,
+    "widths": [
+      412
+    ]
+  },
+  "/work/pineleap/phone-booked.png": {
+    "name": "work-pineleap-phone-booked",
+    "width": 402,
+    "height": 948,
+    "widths": [
+      402
+    ]
+  },
+  "/work/verity/d-home.png": {
+    "name": "work-verity-d-home",
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "/work/verity/m-check.png": {
+    "name": "work-verity-m-check",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      800,
+      1170
+    ]
+  },
+  "/work/verity/m-promise.png": {
+    "name": "work-verity-m-promise",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      800,
+      1170
+    ]
+  },
+  "/work/verity/m-fail.png": {
+    "name": "work-verity-m-fail",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      800,
+      1170
+    ]
+  },
+  "/work/verity/m-owe.png": {
+    "name": "work-verity-m-owe",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      800,
+      1170
+    ]
+  },
+  "/work/verity/m-sale.png": {
+    "name": "work-verity-m-sale",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      800,
+      1170
+    ]
+  },
+  "/work/verity/d-sales.png": {
+    "name": "work-verity-d-sales",
+    "width": 2400,
+    "height": 1500,
+    "widths": [
+      800,
+      1600
+    ]
+  }
+}

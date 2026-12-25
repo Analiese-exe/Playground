@@ -1,123 +1,44 @@
-import type { SVGProps } from "react";
+import type { ReactNode } from "react";
 
-interface IconProps extends SVGProps<SVGSVGElement> {
-  size?: number;
-}
-
-function IconBase({ children, size = 18, ...props }: IconProps) {
+function Icon({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width={size}
-      height={size}
+      width="20"
+      height="20"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      {...props}
     >
       {children}
     </svg>
   );
 }
 
-export function MailIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m4 7 8 6 8-6" />
-    </IconBase>
-  );
-}
+export const MoonIcon = () => (
+  <Icon>
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+  </Icon>
+);
 
-export function SunIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2" />
-      <path d="M12 20v2" />
-      <path d="m4.93 4.93 1.41 1.41" />
-      <path d="m17.66 17.66 1.41 1.41" />
-      <path d="M2 12h2" />
-      <path d="M20 12h2" />
-      <path d="m4.93 19.07 1.41-1.41" />
-      <path d="m17.66 6.34 1.41-1.41" />
-    </IconBase>
-  );
-}
+export const SunIcon = () => (
+  <Icon>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" />
+  </Icon>
+);
 
-export function MoonIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="M12 3a6 6 0 1 0 9 9 9 9 0 1 1-9-9Z" />
-    </IconBase>
-  );
-}
+export const CloseIcon = () => (
+  <Icon>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Icon>
+);
 
-export function ArrowLeftIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="m12 19-7-7 7-7" />
-      <path d="M19 12H5" />
-    </IconBase>
-  );
-}
-
-export function ArrowRightIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="m12 5 7 7-7 7" />
-      <path d="M5 12h14" />
-    </IconBase>
-  );
-}
-
-export function HomeIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="m3 11 9-8 9 8" />
-      <path d="M5 10v10h14V10" />
-    </IconBase>
-  );
-}
-
-export function ExternalLinkIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="M15 3h6v6" />
-      <path d="M10 14 21 3" />
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-    </IconBase>
-  );
-}
-
-export function XIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </IconBase>
-  );
-}
-
-export function VolumeOnIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="M11 5 6 9H3v6h3l5 4z" />
-      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-      <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-    </IconBase>
-  );
-}
-
-export function VolumeOffIcon(props: IconProps) {
-  return (
-    <IconBase {...props}>
-      <path d="M11 5 6 9H3v6h3l5 4z" />
-      <path d="m22 9-6 6" />
-      <path d="m16 9 6 6" />
-    </IconBase>
-  );
-}
+export const ArrowIcon = () => (
+  <Icon>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Icon>
+);

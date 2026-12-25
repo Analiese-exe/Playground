@@ -3,32 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ukeje Analiese - Product Designer</title>
+    <title>Ukeje Analiese, Product Designer</title>
+    <meta
+      name="description"
+      content="Product designer. Case studies on PineLeap, Verity, Aegis and Mirar: what I decided, what it cost and where each one stands."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://analiesedesigns.vercel.app/" />
+    <meta property="og:title" content="Ukeje Analiese, Product Designer" />
+    <meta
+      property="og:description"
+      content="Case studies on PineLeap, Verity, Aegis and Mirar: what I decided, what it cost and where each one stands."
+    />
+    <meta property="og:image" content="https://analiesedesigns.vercel.app/og.png" />
+    <meta property="og:image:alt" content="Ukeje Analiese, Product Designer" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       (() => {
+        let choice = null;
         try {
-          const savedTheme = localStorage.getItem("portfolio-theme");
-          document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
-        } catch {
-          document.documentElement.dataset.theme = "dark";
-        }
+          choice = localStorage.getItem("portfolio-theme-choice");
+        } catch {}
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = choice === "light" || choice === "dark" ? choice : system;
       })();
     </script>
     <link rel="icon" type="image/png" href="/favicon-face.png?v=3" />
     <link rel="apple-touch-icon" href="/favicon-face.png?v=3" />
-    <link rel="preload" as="image" href="/avatar-face.png" />
-    <link rel="preload" as="image" href="/project cover images/rodney.png" />
-    <link rel="preload" as="image" href="/project cover images/kora.png" />
-    <link rel="preload" as="image" href="/project cover images/mirar.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/schibsted-grotesk.woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      This portfolio needs JavaScript. You can also reach me at ao.ukeje@gmail.com or see my work at
+      behance.net/analieseukeje12.
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

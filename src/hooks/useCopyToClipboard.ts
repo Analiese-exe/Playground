@@ -1,60 +1,26 @@
 import { useCallback, useEffect, useState } from "react";
 
-async function copyText(text: string) {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // Fall through to the textarea strategy below.
-    }
-  }
+export type CopyStatus = "idle" | "copied" | "failed";
 
-  const helper = document.createElement("textarea");
-  helper.value = text;
-  helper.setAttribute("readonly", "");
-  helper.style.position = "absolute";
-  helper.style.left = "-9999px";
-  document.body.appendChild(helper);
-  helper.select();
-  const copied = document.execCommand("copy");
-  document.body.removeChild(helper);
-  return copied;
-}
-
-export function useCopyToClipboard(text: string, defaultLabel = "E-mail", successLabel = "Copied!") {
-  const [label, setLabel] = useState(defaultLabel);
+export function useCopyToClipboard(text: string) {
+  const [status, setStatus] = useState<CopyStatus>("idle");
 
   useEffect(() => {
-    setLabel(defaultLabel);
-  }, [defaultLabel]);
-
-  const copy = useCallback(async () => {
-    const copied = await copyText(text);
-
-    if (!copied) {
-      return false;
-    }
-
-    setLabel(successLabel);
-    return true;
-  }, [successLabel, text]);
-
-  useEffect(() => {
-    if (label !== successLabel) {
+    if (status === "idle") {
       return undefined;
     }
-
-    const timer = window.setTimeout(() => {
-      setLabel(defaultLabel);
-    }, 1800);
-
+    const timer = window.setTimeout(() => setStatus("idle"), 2500);
     return () => window.clearTimeout(timer);
-  }, [defaultLabel, label, successLabel]);
+  }, [status]);
 
-  return {
-    copy,
-    label,
-    copied: label === successLabel
-  };
+  const copy = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+  }, [text]);
+
+  return { copy, status };
 }
