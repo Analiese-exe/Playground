@@ -18,27 +18,32 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-export const MoonIcon = () => (
-  <Icon>
-    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-  </Icon>
-);
-
-export const SunIcon = () => (
-  <Icon>
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" />
-  </Icon>
-);
-
 export const CloseIcon = () => (
   <Icon>
     <path d="M6 6l12 12M18 6 6 18" />
   </Icon>
 );
 
-export const ArrowIcon = () => (
+export const PreviousIcon = () => (
   <Icon>
-    <path d="M5 12h14M13 6l6 6-6 6" />
+    <path d="M15 6l-6 6 6 6" />
+  </Icon>
+);
+
+export const NextIcon = () => (
+  <Icon>
+    <path d="M9 6l6 6-6 6" />
+  </Icon>
+);
+
+export const DragIcon = () => (
+  <Icon>
+    <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
+  </Icon>
+);
+
+export const PlayIcon = () => (
+  <Icon>
+    <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
   </Icon>
 );

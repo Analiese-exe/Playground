@@ -1,80 +1,94 @@
 export type ProjectSlug = "pineleap" | "verity" | "aegis" | "mirar";
 
-export type ThemeMode = "light" | "dark";
-
-export interface FigureItem {
+/** An image placed on a coloured ground. Every number is a percentage of the ground. */
+export interface Placed {
   /** Path inside `public/`. Run `npm run images` after adding a new one. */
   src: string;
+  left: number;
+  top: number;
+  width: number;
+  shape: "screen" | "phone";
+}
+
+export interface Scene {
+  ground: string;
+  /** The arrangement on wide covers, and on phones when it needs its own. */
+  images: Placed[];
+  narrow?: Placed[];
+}
+
+/** Two scenes with the same geometry, so a handle can wipe from one to the other. */
+export interface ComparedScenes {
+  before: Scene & { label: string };
+  after: Scene & { label: string };
+}
+
+export interface Cover {
   alt: string;
-  caption?: string;
+  scene: Scene | ComparedScenes;
 }
 
-/**
- * One block of a case study section. A plain string is a paragraph, which may
- * contain links written as [text](https://...).
- */
-export type Block =
-  | string
-  | { list: string[] }
-  | { table: { caption: string; head: string[]; rows: string[][] } }
-  | { cost: string }
-  | { figures: FigureItem[]; layout: "phones" | "wide" | "pair" };
+type Span = "full" | "wide" | "half" | "narrow";
 
-export interface CaseSection {
-  id: string;
-  /** Short label for the contents list. */
-  nav: string;
-  title: string;
-  blocks: Block[];
+interface PieceBase {
+  span: Span;
+  caption: string;
 }
 
-export type Cover =
-  | { kind: "screens"; desktop: string; phone: string; alt: string }
-  | { kind: "photo"; src: string; alt: string };
+export type Piece = PieceBase &
+  (
+    | { kind: "image"; src: string; alt: string; frame?: "phone" }
+    | { kind: "compare"; before: string; after: string; labels: [string, string]; alt: string; frame?: "phone" }
+    | { kind: "clip"; src: string; poster: string; alt: string }
+    | { kind: "phones"; images: { src: string; alt: string }[]; ground: string }
+    | { kind: "rules"; rules: { value: string; meaning: string; swatch?: string }[] }
+  );
 
 export interface Fact {
   label: string;
   value: string;
 }
 
-export interface Testimonial {
-  author: string;
-  role: string;
-  quote: string;
+/** A section of the written story. Add these only after Analiese has written and approved them. */
+export interface StorySection {
+  title: string;
+  paragraphs: string[];
+  pieces?: Piece[];
 }
 
-export interface CaseStudy {
+export interface Project {
   slug: ProjectSlug;
   name: string;
-  /** Finishes the sentence on the home page: "I design products that help people ..." */
-  helps: string;
-  headline: string;
-  intro: string;
-  card: Fact[];
+  tint: string;
+  /** What it is and who it is for, in one sentence. */
+  summary: string;
+  kind: string;
+  role: string;
+  /** Who it was for, and when. Left out where Analiese hasn't confirmed it. */
+  company?: string;
+  year?: string;
   facts: Fact[];
-  /** The whole story in three short answers, for someone with one minute. */
-  brief: Fact[];
   cover: Cover;
-  sections: CaseSection[];
-  testimonial?: Testimonial;
+  pieces: Piece[];
+  story?: StorySection[];
+  testimonial?: { quote: string; author: string; role: string };
   external?: { href: string; label: string };
 }
 
-export interface ExperienceItem {
+export interface WorkCategory {
+  /** Used in the address: `?work=pineleap&type=motion`. */
+  id: string;
+  name: string;
+  intro: string;
+  thumbnail: { src: string; alt: string; position?: string };
+  pieces: Piece[];
+}
+
+export interface Role {
   company: string;
   title: string;
-  date: string;
-}
-
-export interface SocialLink {
-  text: string;
-  href: string;
-}
-
-export interface Profile {
-  name: string;
-  firstName: string;
-  role: string;
-  email: string;
-  avatarSrc: string;
+  dates: string;
+  description: string;
+  /** Roles with work to show open into categories. Add one here to give another company the same view. */
+  work?: { id: string; product: string; project?: ProjectSlug; categories: WorkCategory[] };
 }

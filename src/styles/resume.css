@@ -1,0 +1,187 @@
+.resume {
+  padding-top: clamp(32px, 5vw, 80px);
+}
+
+.resume h1 {
+  font: 400 var(--display-l) / 1 var(--display);
+}
+
+.resume__head > p {
+  margin-top: 14px;
+}
+
+.resume__download {
+  margin-top: 24px;
+}
+
+.resume__body {
+  max-width: 44em;
+  padding-top: 48px;
+}
+
+.resume__summary {
+  font-size: var(--text-l);
+  line-height: 1.45;
+}
+
+.resume section {
+  margin-top: 64px;
+}
+
+.resume h2 {
+  margin-bottom: 20px;
+  font: 400 var(--display-m) / 1.05 var(--display);
+}
+
+.resume h3,
+.resume dt {
+  font-weight: 600;
+}
+
+.resume article + article {
+  margin-top: 36px;
+}
+
+.resume article ul {
+  margin-top: 8px;
+}
+
+.resume li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.resume li + li {
+  margin-top: 8px;
+}
+
+.resume li::before {
+  position: absolute;
+  top: 0.78em;
+  left: 0;
+  width: 9px;
+  height: 1px;
+  background: var(--ink);
+  content: "";
+}
+
+.resume dl > div + div {
+  margin-top: 16px;
+}
+
+.resume__print-only {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .resume {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+    gap: clamp(40px, 6vw, 104px);
+  }
+
+  .resume__head {
+    position: sticky;
+    top: calc(var(--header) + 40px);
+    align-self: start;
+  }
+
+  .resume__body {
+    padding-top: 12px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 14mm;
+  }
+
+  :root {
+    --paper: #fff;
+    --muted: #55534c;
+  }
+
+  .header,
+  .footer,
+  .skip-link,
+  .resume__download {
+    display: none;
+  }
+
+  .resume {
+    display: block;
+    max-width: none;
+    padding: 0;
+    font-size: 8.6pt;
+    line-height: 1.33;
+  }
+
+  .resume h1 {
+    font-size: 24pt;
+  }
+
+  .resume__head > p {
+    margin-top: 1.2mm;
+  }
+
+  .resume__print-only {
+    display: inline;
+  }
+
+  .resume__body {
+    max-width: none;
+    padding-top: 3mm;
+  }
+
+  .resume__summary {
+    font-size: 8.6pt;
+    line-height: 1.4;
+  }
+
+  .resume section {
+    margin-top: 3.4mm;
+  }
+
+  .resume h2 {
+    margin-bottom: 1mm;
+    font-size: 14pt;
+  }
+
+  .resume article {
+    break-inside: avoid;
+  }
+
+  .resume article + article {
+    margin-top: 2.2mm;
+  }
+
+  .resume article ul {
+    margin-top: 1mm;
+  }
+
+  .resume li {
+    padding-left: 4mm;
+  }
+
+  .resume li + li {
+    margin-top: 0.4mm;
+  }
+
+  .resume li::before {
+    width: 2mm;
+  }
+
+  .resume dl > div + div {
+    margin-top: 1mm;
+  }
+
+  .resume dt,
+  .resume dd {
+    display: inline;
+  }
+
+  .resume dt::after {
+    content: ": ";
+  }
+}

@@ -1,17 +1,16 @@
-// Resizes every image referenced in src/data (portfolio.ts and cases/) to WebP and records
+// Resizes every image referenced in src/data to WebP and records
 // its dimensions in src/data/images.json. Run with `npm run images` after
 // adding or replacing an image.
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const WIDTHS = [800, 1600];
+const WIDTHS = [480, 960, 1600, 2400];
 const OUT = "public/img";
 
-const caseFiles = (await readdir("src/data/cases")).map((file) => `src/data/cases/${file}`);
 const sources = new Set();
 
-for (const file of ["src/data/portfolio.ts", ...caseFiles]) {
+for (const file of ["src/data/profile.ts", "src/data/projects.ts", "src/data/experience.ts"]) {
   const text = await readFile(file, "utf8");
   const dir = text.match(/const dir = "([^"]+)"/)?.[1] ?? "";
   for (const [, value] of text.replaceAll("${dir}", dir).matchAll(/["`](\/[^"`]+\.(?:png|jpe?g))["`]/g)) {
@@ -38,7 +37,7 @@ async function build(source) {
   const widths = [...new Set(WIDTHS.map((target) => Math.min(target, width)))];
 
   for (const target of widths) {
-    await sharp(input).resize({ width: target }).webp({ quality: 82 }).toFile(`${OUT}/${name}-${target}.webp`);
+    await sharp(input).resize({ width: target }).webp({ quality: 84 }).toFile(`${OUT}/${name}-${target}.webp`);
   }
 
   manifest[source] = { name, width, height, widths };

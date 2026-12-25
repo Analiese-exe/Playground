@@ -1,110 +1,95 @@
-import { useEffect, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import type { CSSProperties } from "react";
+import { Navigate, useParams } from "react-router-dom";
 
-import { CaseBlocks } from "@/components/CaseBlocks";
-import { Facts } from "@/components/Facts";
-import { ArrowIcon } from "@/components/icons";
-import { Lightbox } from "@/components/Lightbox";
-import { ProjectCover } from "@/components/ProjectCover";
-import { Quote } from "@/components/Quote";
-import { profile, projects } from "@/data/portfolio";
-import { useCurrentSection } from "@/hooks/useCurrentSection";
-import type { CaseStudy, FigureItem } from "@/types/portfolio";
-
-function CaseStudyPage({ project, next }: { project: CaseStudy; next: CaseStudy }) {
-  const [enlarged, setEnlarged] = useState<FigureItem | null>(null);
-  const currentSection = useCurrentSection(project.sections);
-
-  useEffect(() => {
-    document.title = `${project.name}, ${profile.name}`;
-  }, [project]);
-
-  return (
-    <main>
-      <article>
-        <header className="case-head wrap">
-          <p className="case-head__name">{project.name}</p>
-          <h1 tabIndex={-1}>{project.headline}</h1>
-          <p className="case-head__intro">{project.intro}</p>
-        </header>
-
-        <div className="wrap">
-          <ProjectCover project={project} wide priority />
-        </div>
-
-        <div className="wrap">
-          <h2 className="visually-hidden">In short</h2>
-          <Facts className="brief" facts={project.brief} />
-          <Facts className="facts" facts={project.facts} />
-        </div>
-
-        <div className="case-body wrap">
-          <nav className="contents" aria-labelledby="contents-title">
-            <h2 id="contents-title">On this page</h2>
-            <ol>
-              {project.sections.map((section) => (
-                <li key={section.id}>
-                  <Link
-                    to={`/projects/${project.slug}?section=${section.id}`}
-                    aria-current={currentSection === section.id ? "true" : undefined}
-                  >
-                    {section.nav}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          <div className="case-sections">
-            {project.sections.map((section) => (
-              <section key={section.id} aria-labelledby={section.id}>
-                <h2 id={section.id} tabIndex={-1}>
-                  {section.title}
-                </h2>
-                <CaseBlocks blocks={section.blocks} onEnlarge={setEnlarged} />
-              </section>
-            ))}
-
-            {project.testimonial ? (
-              <Quote testimonial={project.testimonial} context={`Client on ${project.name}`} />
-            ) : null}
-
-            {project.external ? (
-              <p className="case-external">
-                <a href={project.external.href} target="_blank" rel="noreferrer">
-                  {project.external.label}
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </p>
-            ) : null}
-          </div>
-        </div>
-      </article>
-
-      <nav className="next wrap" aria-label="Next project">
-        <Link to={`/projects/${next.slug}`}>
-          <span className="next__label">Next project</span>
-          <span className="next__title">
-            {next.name}: {next.headline.charAt(0).toLowerCase() + next.headline.slice(1)}
-          </span>
-          <ArrowIcon />
-        </Link>
-      </nav>
-
-      <Lightbox figure={enlarged} onClose={() => setEnlarged(null)} />
-    </main>
-  );
-}
+import { CoverArt } from "@/components/CoverArt";
+import { MorphLink } from "@/components/MorphLink";
+import { Pieces } from "@/components/Pieces";
+import { projects } from "@/data/projects";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export function ProjectPage() {
   const { projectSlug } = useParams();
-  const index = projects.findIndex((project) => project.slug === projectSlug);
+  const slug = projectSlug?.replace(/\.html$/, "");
+  const index = projects.findIndex((item) => item.slug === slug);
+  const project = projects[index];
+  useDocumentTitle(project?.name);
 
-  if (index === -1) {
-    return <Navigate to="/?section=work" replace />;
+  if (!project) {
+    return <Navigate to="/" replace />;
   }
 
+  const next = projects[(index + 1) % projects.length];
+
   return (
-    <CaseStudyPage key={projectSlug} project={projects[index]} next={projects[(index + 1) % projects.length]} />
+    <main id="main" tabIndex={-1} key={project.slug}>
+      <header className="project-head wrap">
+        <h1 tabIndex={-1}>{project.name}</h1>
+        <p className="project-head__summary">{project.summary}</p>
+        <dl className="facts">
+          {project.facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <div className="wrap">
+        <div className="cover cover--hero" style={{ viewTransitionName: `cover-${project.slug}` } as CSSProperties}>
+          <CoverArt cover={project.cover} priority dragAnywhere />
+        </div>
+      </div>
+
+      {project.story?.map((section) => (
+        <section key={section.title} className="story wrap">
+          <h2>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {section.pieces ? <Pieces pieces={section.pieces} /> : null}
+        </section>
+      ))}
+
+      <section className="wrap project-pieces" aria-labelledby="screens-title">
+        <h2 id="screens-title" className="visually-hidden">
+          The design
+        </h2>
+        <Pieces pieces={project.pieces} />
+      </section>
+
+      {project.testimonial ? (
+        <figure className="testimonial wrap">
+          <blockquote>“{project.testimonial.quote}”</blockquote>
+          <figcaption>
+            {project.testimonial.author}
+            <span className="muted">{project.testimonial.role}</span>
+          </figcaption>
+        </figure>
+      ) : null}
+
+      {project.external ? (
+        <p className="wrap project-external">
+          <a className="link" href={project.external.href} target="_blank" rel="noreferrer">
+            {project.external.label}
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </p>
+      ) : null}
+
+      <nav className="next wrap" aria-label="Next project">
+        <div className="next__text">
+          <p className="muted">Next project</p>
+          <p className="next__name">
+            <MorphLink to={`/projects/${next.slug}`}>{next.name}</MorphLink>
+          </p>
+          <p>{next.summary}</p>
+        </div>
+        <div className="cover" style={{ viewTransitionName: `cover-${next.slug}` } as CSSProperties}>
+          <CoverArt cover={next.cover} />
+          <MorphLink className="cover__link" draggable={false} to={`/projects/${next.slug}`} tabIndex={-1} aria-hidden="true" />
+        </div>
+      </nav>
+    </main>
   );
 }

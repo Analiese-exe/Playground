@@ -4,141 +4,80 @@
     "width": 512,
     "height": 512,
     "widths": [
+      480,
       512
     ]
   },
-  "/project cover images/kora.png": {
-    "name": "project-cover-images-kora",
-    "width": 4000,
-    "height": 3000,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/kora project desc. images/Escrow, Payments & Trust System/Frame 2147223368.png": {
-    "name": "kora-project-desc-images-escrow-payments-trust-system-frame-2147223368",
-    "width": 1039,
-    "height": 995,
-    "widths": [
-      800,
-      1039
-    ]
-  },
-  "/kora project desc. images/Dispute Resolution & Safety Features/Frame 2147223370.png": {
-    "name": "kora-project-desc-images-dispute-resolution-safety-features-frame-2147223370",
-    "width": 1039,
-    "height": 995,
-    "widths": [
-      800,
-      1039
-    ]
-  },
-  "/kora project desc. images/Dispute Resolution & Safety Features/Frame 2147223369.png": {
-    "name": "kora-project-desc-images-dispute-resolution-safety-features-frame-2147223369",
-    "width": 1039,
-    "height": 995,
-    "widths": [
-      800,
-      1039
-    ]
-  },
-  "/kora project desc. images/End-to-End User Flow Design/Frame 2147223365.png": {
-    "name": "kora-project-desc-images-end-to-end-user-flow-design-frame-2147223365",
-    "width": 1039,
-    "height": 995,
-    "widths": [
-      800,
-      1039
-    ]
-  },
-  "/kora project desc. images/End-to-End User Flow Design/Frame 2147223366.png": {
-    "name": "kora-project-desc-images-end-to-end-user-flow-design-frame-2147223366",
-    "width": 1039,
-    "height": 995,
-    "widths": [
-      800,
-      1039
-    ]
-  },
-  "/project cover images/mirar.png": {
-    "name": "project-cover-images-mirar",
-    "width": 3000,
-    "height": 2250,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/Mirar descp images/Home/home page light mode.png": {
-    "name": "mirar-descp-images-home-home-page-light-mode",
-    "width": 2480,
-    "height": 1922,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/Mirar descp images/Home/home page dark mode.png": {
-    "name": "mirar-descp-images-home-home-page-dark-mode",
-    "width": 2480,
-    "height": 1922,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/Mirar descp images/Notifications/notifications page light mode.png": {
-    "name": "mirar-descp-images-notifications-notifications-page-light-mode",
-    "width": 2546,
-    "height": 1922,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/Mirar descp images/Bill and bill details/bills page light mode.png": {
-    "name": "mirar-descp-images-bill-and-bill-details-bills-page-light-mode",
-    "width": 3115,
-    "height": 1922,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/Mirar descp images/Accounts/account and account details  light mode.png": {
-    "name": "mirar-descp-images-accounts-account-and-account-details-light-mode",
-    "width": 2546,
-    "height": 1922,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/Mirar descp images/Brand & Presentation/Frame 2147223340.png": {
-    "name": "mirar-descp-images-brand-presentation-frame-2147223340",
-    "width": 3000,
-    "height": 3204,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/work/pineleap/booking-desktop.png": {
-    "name": "work-pineleap-booking-desktop",
+  "/work/pineleap/goals-first.png": {
+    "name": "work-pineleap-goals-first",
     "width": 2400,
-    "height": 1495,
+    "height": 1559,
     "widths": [
-      800,
-      1600
+      480,
+      960,
+      1600,
+      2400
     ]
   },
-  "/work/pineleap/phone-qr-scans.png": {
-    "name": "work-pineleap-phone-qr-scans",
-    "width": 380,
-    "height": 896,
+  "/work/pineleap/profile-first.jpg": {
+    "name": "work-pineleap-profile-first",
+    "width": 804,
+    "height": 1808,
     "widths": [
-      380
+      480,
+      804
+    ]
+  },
+  "/work/pineleap/goals-now.png": {
+    "name": "work-pineleap-goals-now",
+    "width": 2400,
+    "height": 1559,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/pineleap/profile-now.png": {
+    "name": "work-pineleap-profile-now",
+    "width": 402,
+    "height": 904,
+    "widths": [
+      402
+    ]
+  },
+  "/work/pineleap/code-first.png": {
+    "name": "work-pineleap-code-first",
+    "width": 2400,
+    "height": 1559,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/pineleap/code-now.png": {
+    "name": "work-pineleap-code-now",
+    "width": 2400,
+    "height": 1559,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/pineleap/action-first.png": {
+    "name": "work-pineleap-action-first",
+    "width": 2000,
+    "height": 1791,
+    "widths": [
+      480,
+      960,
+      1600,
+      2000
     ]
   },
   "/work/pineleap/add-action.png": {
@@ -146,34 +85,10 @@
     "width": 2000,
     "height": 1565,
     "widths": [
-      800,
-      1600
-    ]
-  },
-  "/work/pineleap/record-before.png": {
-    "name": "work-pineleap-record-before",
-    "width": 1120,
-    "height": 941,
-    "widths": [
-      800,
-      1120
-    ]
-  },
-  "/work/pineleap/record-after.png": {
-    "name": "work-pineleap-record-after",
-    "width": 2000,
-    "height": 1705,
-    "widths": [
-      800,
-      1600
-    ]
-  },
-  "/work/pineleap/blocked-step.png": {
-    "name": "work-pineleap-blocked-step",
-    "width": 740,
-    "height": 565,
-    "widths": [
-      740
+      480,
+      960,
+      1600,
+      2000
     ]
   },
   "/work/pineleap/phone-share.png": {
@@ -184,6 +99,22 @@
       412
     ]
   },
+  "/work/pineleap/phone-qr-scans.png": {
+    "name": "work-pineleap-phone-qr-scans",
+    "width": 380,
+    "height": 896,
+    "widths": [
+      380
+    ]
+  },
+  "/work/pineleap/phone-deck.png": {
+    "name": "work-pineleap-phone-deck",
+    "width": 402,
+    "height": 960,
+    "widths": [
+      402
+    ]
+  },
   "/work/pineleap/phone-booked.png": {
     "name": "work-pineleap-phone-booked",
     "width": 402,
@@ -192,13 +123,47 @@
       402
     ]
   },
+  "/work/pineleap/record-before.png": {
+    "name": "work-pineleap-record-before",
+    "width": 1120,
+    "height": 941,
+    "widths": [
+      480,
+      960,
+      1120
+    ]
+  },
+  "/work/pineleap/record-after.png": {
+    "name": "work-pineleap-record-after",
+    "width": 2000,
+    "height": 1705,
+    "widths": [
+      480,
+      960,
+      1600,
+      2000
+    ]
+  },
+  "/work/pineleap/booking-desktop.png": {
+    "name": "work-pineleap-booking-desktop",
+    "width": 2400,
+    "height": 1495,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
   "/work/verity/d-home.png": {
     "name": "work-verity-d-home",
     "width": 2400,
     "height": 1500,
     "widths": [
-      800,
-      1600
+      480,
+      960,
+      1600,
+      2400
     ]
   },
   "/work/verity/m-check.png": {
@@ -206,43 +171,8 @@
     "width": 1170,
     "height": 2532,
     "widths": [
-      800,
-      1170
-    ]
-  },
-  "/work/verity/m-promise.png": {
-    "name": "work-verity-m-promise",
-    "width": 1170,
-    "height": 2532,
-    "widths": [
-      800,
-      1170
-    ]
-  },
-  "/work/verity/m-fail.png": {
-    "name": "work-verity-m-fail",
-    "width": 1170,
-    "height": 2532,
-    "widths": [
-      800,
-      1170
-    ]
-  },
-  "/work/verity/m-owe.png": {
-    "name": "work-verity-m-owe",
-    "width": 1170,
-    "height": 2532,
-    "widths": [
-      800,
-      1170
-    ]
-  },
-  "/work/verity/m-sale.png": {
-    "name": "work-verity-m-sale",
-    "width": 1170,
-    "height": 2532,
-    "widths": [
-      800,
+      480,
+      960,
       1170
     ]
   },
@@ -251,8 +181,328 @@
     "width": 2400,
     "height": 1500,
     "widths": [
-      800,
-      1600
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/verity/m-sale.png": {
+    "name": "work-verity-m-sale",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  "/work/verity/m-owe.png": {
+    "name": "work-verity-m-owe",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  "/work/verity/m-promise.png": {
+    "name": "work-verity-m-promise",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  "/work/verity/m-fail.png": {
+    "name": "work-verity-m-fail",
+    "width": 1170,
+    "height": 2532,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  "/work/aegis/roadmap.png": {
+    "name": "work-aegis-roadmap",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/secured.png": {
+    "name": "work-aegis-secured",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/frozen.png": {
+    "name": "work-aegis-frozen",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/search.png": {
+    "name": "work-aegis-search",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/map.png": {
+    "name": "work-aegis-map",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/property.png": {
+    "name": "work-aegis-property",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/chat.png": {
+    "name": "work-aegis-chat",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/report.png": {
+    "name": "work-aegis-report",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/aegis/cancel.png": {
+    "name": "work-aegis-cancel",
+    "width": 345,
+    "height": 717,
+    "widths": [
+      345
+    ]
+  },
+  "/work/mirar/home-light.png": {
+    "name": "work-mirar-home-light",
+    "width": 750,
+    "height": 1624,
+    "widths": [
+      480,
+      750
+    ]
+  },
+  "/work/mirar/empty-light.png": {
+    "name": "work-mirar-empty-light",
+    "width": 750,
+    "height": 1624,
+    "widths": [
+      480,
+      750
+    ]
+  },
+  "/work/mirar/home-dark.png": {
+    "name": "work-mirar-home-dark",
+    "width": 750,
+    "height": 1624,
+    "widths": [
+      480,
+      750
+    ]
+  },
+  "/work/mirar/empty-dark.png": {
+    "name": "work-mirar-empty-dark",
+    "width": 750,
+    "height": 1624,
+    "widths": [
+      480,
+      750
+    ]
+  },
+  "/Mirar descp images/Bill and bill details/bills page light mode.png": {
+    "name": "mirar-descp-images-bill-and-bill-details-bills-page-light-mode",
+    "width": 3115,
+    "height": 1922,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/Mirar descp images/Accounts/account and account details  light mode.png": {
+    "name": "mirar-descp-images-accounts-account-and-account-details-light-mode",
+    "width": 2546,
+    "height": 1922,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/Mirar descp images/Notifications/notifications page light mode.png": {
+    "name": "mirar-descp-images-notifications-notifications-page-light-mode",
+    "width": 2546,
+    "height": 1922,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/pineleap/create-goal.png": {
+    "name": "work-pineleap-create-goal",
+    "width": 2000,
+    "height": 1299,
+    "widths": [
+      480,
+      960,
+      1600,
+      2000
+    ]
+  },
+  "/work/pineleap/system/dash-light.png": {
+    "name": "work-pineleap-system-dash-light",
+    "width": 2400,
+    "height": 1786,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/pineleap/system/dash-dark.jpg": {
+    "name": "work-pineleap-system-dash-dark",
+    "width": 2400,
+    "height": 1786,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/pineleap/system/c-textfield.jpg": {
+    "name": "work-pineleap-system-c-textfield",
+    "width": 1400,
+    "height": 242,
+    "widths": [
+      480,
+      960,
+      1400
+    ]
+  },
+  "/work/pineleap/system/c-search.jpg": {
+    "name": "work-pineleap-system-c-search",
+    "width": 1100,
+    "height": 142,
+    "widths": [
+      480,
+      960,
+      1100
+    ]
+  },
+  "/work/pineleap/system/context.png": {
+    "name": "work-pineleap-system-context",
+    "width": 3224,
+    "height": 1468,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "/work/pineleap/film/noise.png": {
+    "name": "work-pineleap-film-noise",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      1600,
+      1920
+    ]
+  },
+  "/work/pineleap/film/steps.png": {
+    "name": "work-pineleap-film-steps",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      1600,
+      1920
+    ]
+  },
+  "/work/pineleap/film/code.png": {
+    "name": "work-pineleap-film-code",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      1600,
+      1920
+    ]
+  },
+  "/work/pineleap/posters/p2.png": {
+    "name": "work-pineleap-posters-p2",
+    "width": 1400,
+    "height": 1750,
+    "widths": [
+      480,
+      960,
+      1400
+    ]
+  },
+  "/work/pineleap/posters/p1.png": {
+    "name": "work-pineleap-posters-p1",
+    "width": 1400,
+    "height": 1856,
+    "widths": [
+      480,
+      960,
+      1400
+    ]
+  },
+  "/work/pineleap/posters/p3.png": {
+    "name": "work-pineleap-posters-p3",
+    "width": 1400,
+    "height": 1750,
+    "widths": [
+      480,
+      960,
+      1400
+    ]
+  },
+  "/work/pineleap/posters/p6.png": {
+    "name": "work-pineleap-posters-p6",
+    "width": 1400,
+    "height": 1750,
+    "widths": [
+      480,
+      960,
+      1400
     ]
   }
 }
